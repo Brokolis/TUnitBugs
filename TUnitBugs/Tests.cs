@@ -1,15 +1,16 @@
-﻿public record Foo
-{
-    public static implicit operator Foo((int Value1, int Value2) tuple) => new();
-}
-
-public class Tests
+﻿public class Tests
 {
     [Test]
     [MethodDataSource(nameof(Data))]
-    public void Test1(Foo data)
+    public void TestWithCompileTimeError(int data1, (int, int) data2)
     {
     }
 
-    public static IEnumerable<Foo> Data() => [new()];
+    [Test]
+    [MethodDataSource(nameof(Data))]
+    public void TestWithRuntimeError((int, (int, int)) data)
+    {
+    }
+
+    public static IEnumerable<(int, (int, int))> Data() => [(1, (2, 3))];
 }
